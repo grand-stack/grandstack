@@ -113,6 +113,7 @@ It talks to the **real Aura API** with the client ID and secret you enter in the
 | Read | To learn |
 | --- | --- |
 | [Architecture](docs/architecture.md) | Components, data model, request flow, why things are built this way |
+| [A guided tour](docs/guide/index.md) | A nine-part conversation from "why GraphQL on a graph" to building your own app, built on the blocks above |
 | [Build your own app](docs/build-your-own-app.md) | A verified walkthrough: new schema and data, a typed front end |
 | [Building on GRANDstack](docs/building-on-grandstack.md) | Adding a repository or setup from the building blocks rather than beside them: the rule, a checklist, the warning signs of a silo |
 | [Agent guide](docs/agents.md) | For coding agents: where to change what, checks, gotchas |
