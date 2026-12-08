@@ -1,0 +1,47 @@
+# Copyright (c) "Neo4j"
+# Neo4j Sweden AB [http://neo4j.com]
+#
+# A small library: Books, Authors and Genres, with a role property on who wrote what.
+# Point the server at it with compose.books.yaml (mount it to /app/schema/schema.graphql).
+# It follows the same rules as the built-in Movies schema: @node on every stored type,
+# relationships declared from both sides, a description on every type and field.
+
+"""A book in the library."""
+type Book @node {
+  """Book title. Unique."""
+  title: String!
+  """Year of first publication."""
+  published: Int
+  """Number of pages."""
+  pages: Int
+  """Average reader rating from 0 to 5."""
+  rating: Float
+  """Genres the book belongs to."""
+  genres: [Genre!]! @relationship(type: "IN_GENRE", direction: OUT)
+  """People who wrote or contributed to the book."""
+  authors: [Author!]! @relationship(type: "WROTE", direction: IN, properties: "Wrote")
+}
+
+"""A person who wrote books."""
+type Author @node {
+  """Full name. Unique."""
+  name: String!
+  """Year of birth."""
+  born: Int
+  """Books the person wrote."""
+  books: [Book!]! @relationship(type: "WROTE", direction: OUT, properties: "Wrote")
+}
+
+"""A book genre."""
+type Genre @node {
+  """Genre name."""
+  name: String!
+  """Books in this genre."""
+  books: [Book!]! @relationship(type: "IN_GENRE", direction: IN)
+}
+
+"""Properties on the WROTE relationship."""
+type Wrote @relationshipProperties {
+  """How the person contributed, for example author or translator."""
+  role: String!
+}

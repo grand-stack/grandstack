@@ -3,7 +3,7 @@
 # Neo4j Sweden AB [http://neo4j.com]
 #
 # Brings up one compose setup from the sibling repositories and runs that setup's checks against it, then tears it down.
-#   scripts/integration.sh default|agents|auth|federation|aura
+#   scripts/integration.sh default|agents|auth|federation|aura|books
 # The repositories must sit side by side (this one beside grandstack-server, grandstack-web, grandstack-auth, grandstack-agents,
 # grandstack-federation, grandstack-web-aura and grand-stack.github.io). CI checks them out that way; locally, set DOCKER_HOST first if docker is Podman.
 # The federation checks call the live Wikipedia API. Set CHROME_PATH if Chrome is not on the PATH.
@@ -23,6 +23,7 @@ case "$setup" in
   auth)       files="-f compose.yaml -f compose.auth.yaml" ;;
   federation) files="-f compose.yaml -f compose.federation.yaml" ;;
   aura)       files="-f compose.yaml -f compose.aura.yaml -f compose.aura-mock.yaml" ;;
+  books)      files="-f compose.yaml -f compose.books.yaml" ;;
   *) echo "unknown setup: $setup" >&2; exit 2 ;;
 esac
 if [ -z "${CHROME_PATH:-}" ]; then
@@ -81,5 +82,8 @@ case "$setup" in
     wait_for http://localhost:3000/ "the web app" 120
     # the browser checks run against the fake Aura (compose.aura-mock.yaml, mock-aura published on loopback), never the real one; the website has no examples for this setup
     step "aura browser checks"; (cd "$ws/grandstack-web-aura" && npm ci && BASE_URL=http://localhost:3000 npm run e2e -w web) ;;
+  books)
+    # the Books model has no per-repo checks and no website examples; verify the generated API directly
+    step "books query and write"; sh scripts/check-books.sh ;;
 esac
 step "all checks passed"

@@ -1,0 +1,17 @@
+# Copyright (c) "Neo4j"
+# Neo4j Sweden AB [http://neo4j.com]
+#
+# Runs the server on the Books model instead of the built-in Movies one, with no rebuild.
+# Use it together with compose.yaml, under its own project name so the Movies data is not mixed in:
+#   docker compose -p mybooks -f compose.yaml -f compose.books.yaml up --build neo4j server
+# It points the server at my-app/schema.graphql and my-app/books.cypher (mounted read-only) and
+# turns off the film-count refresh, which the Books model has no equivalent of.
+services:
+  server:
+    environment:
+      SEED_PATH: /app/seed/books.cypher # which seed file to load
+      SEED_PROBE_LABEL: Book # label used to tell whether the database already has data
+      REFRESH_COUNTS: "false" # the Movies sample keeps film counts on Person; the Books model has none
+    volumes:
+      - ./my-app/schema.graphql:/app/schema/schema.graphql:ro
+      - ./my-app/books.cypher:/app/seed/books.cypher:ro
