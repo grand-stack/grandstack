@@ -2,7 +2,7 @@
 # Neo4j Sweden AB [http://neo4j.com]
 services:
   neo4j:
-    image: neo4j:2026.10.2-community@sha256:4a2fd4f41ce384aa7d6a74b399f22c202e154f3966119c28a18ed9a500904f5e
+    image: neo4j:2026.11.0-community@sha256:c105b85158dc45022ad53f976d59feb00502d128292f1b75fe61aaa13b4847a2
     environment:
       NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-grandstack-dev}
     ports:
